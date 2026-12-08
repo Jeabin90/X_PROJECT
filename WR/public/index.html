@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>WebRTC 1:1 화상통화 (Socket.io)</title>
+<style>
+  body {
+    font-family: -apple-system, sans-serif;
+    background: #111;
+    color: #eee;
+    margin: 0;
+    padding: 24px;
+  }
+  h1 { font-size: 18px; font-weight: 600; }
+  .controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  input, button {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    font-size: 14px;
+  }
+  input { background: #222; color: #eee; }
+  button {
+    background: #4f8cff;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  button:disabled { background: #333; cursor: not-allowed; }
+  .videos {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .video-box { text-align: center; }
+  video {
+    width: 400px;
+    max-width: 90vw;
+    background: #000;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+  <h1>WebRTC 1:1 화상통화 (Socket.io)</h1>
+
+  <div class="controls">
+    <input id="roomId" placeholder="방 이름 (예: room1)" value="room1" />
+    <button id="startBtn">시작</button>
+    <button id="endBtn" disabled>종료</button>
+  </div>
+
+  <div class="videos">
+    <div class="video-box">
+      <div>내 화면</div>
+      <video id="localVideo" autoplay muted playsinline></video>
+    </div>
+    <div class="video-box">
+      <div>상대방 화면</div>
+      <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+  </div>
+
+  <!-- socket.io 클라이언트 라이브러리는 express가 자동으로 제공함 -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="webrtc-client.js"></script>
+  <script>
+    const startBtn = document.getElementById("startBtn")
+    const endBtn = document.getElementById("endBtn")
+    const roomIdInput = document.getElementById("roomId")
+
+    startBtn.addEventListener("click", async () => {
+      const roomId = roomIdInput.value.trim()
+      if (!roomId) return
+
+      await startCall(roomId)
+      startBtn.disabled = true
+      endBtn.disabled = false
+    })
+
+    endBtn.addEventListener("click", () => {
+      endCall()
+      startBtn.disabled = false
+      endBtn.disabled = true
+    })
+  </script>
+</body>
+</html>
