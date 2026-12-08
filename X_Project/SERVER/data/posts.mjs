@@ -9,7 +9,8 @@ export async function create(text, id) {
         createdAt: new Date(),
         idx: user.id,
         name: user.name,
-        userid: user.userid
+        userid: user.userid,
+        
     })).then((result) => {
         return getPosts().findOne({ _id: result.insertedId })
     })
